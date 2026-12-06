@@ -1,0 +1,89 @@
+Ejercicio 224
+//Sistema para administrar evaluaciones, pertenecientes a diferentes participantes
+//Solicitar la cantidad de participantes y registrar grupos de 30 registros
+//cada registro deberá capturar un valor correspondiente a nivel alcanzado
+//Datos ingresados se encuentren entre 0 y 100
+//Registro inválido mostrar un mensaje y solicitar nuevamente la información
+//Total procesado, cantidad registros válidos, cantidad registros rechazados, //promedio, mayor valor, menor valor y clasificación final
+Inicio
+//Definir variables
+Definir participantes, validos, rechazados, lop como entero
+Definir puntos, suma, sumaP, prom, mayor, menor como real
+//Entrada
+Leer participantes
+//Proceso
+Hacer
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 0;
+menor = 100;
+Mientras participantes < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer participantes
+FinMientras
+Para (i = 1; i <= participantes; i++)
+sumaP = 0;
+Para (r = 1; r <= 30; r++)
+Presentar ("Participante " + i + ", registro " + r + " (puntos):");
+Leer puntos
+Mientras (puntos < 0 OR puntos > 100)
+rechazados++;
+Presentar ("El dato debe estar entre 0 y 100");
+Leer puntos
+FinMientras
+validos++;
+suma += puntos;
+sumaP += puntos;
+Si puntos > mayor
+mayor = puntos;
+FinSi
+Si puntos < menor
+menor = puntos;
+FinSi
+Si puntos < 50
+Presentar ("Nivel bajo");
+Sino
+Si puntos < 70
+Presentar ("Nivel normal");
+Sino
+Si puntos < 90
+Presentar ("Nivel intermedio");
+Sino
+Presentar ("Nivel avanzado");
+Si puntos = 100
+Presentar ("Puntaje perfecto");
+FinSi
+FinSi
+FinSi
+FinSi
+FinPara
+Presentar ("Participante " + i + " - promedio: " + sumaP / 30, " puntos");
+FinPara
+prom = suma / validos;
+//Salida
+Si prom < 50
+Presentar ("Clasificacion final: Baja");
+Sino
+Si prom < 70
+Presentar ("Clasificacion final: Basico");
+Sino
+Si prom < 90
+Presentar ("Clasificacion final: Intermedio");
+Sino
+Presentar ("Clasificacion final: Avanzado");
+FinSi
+FinSi
+FinSi
+//Salida
+Presentar "Total procesado: " + validos + rechazados;
+Presentar "Validos: ", validos;
+Presentar "Rechazados: ", rechazados;
+Presentar "Promedio: ", prom, " puntos";
+Presentar "Mayor: ", mayor, " puntos";
+Presentar "Menor: ", menor, " puntos";
+// Repetir
+Presentar ("Ingrese 0 para continuar o otro numero para salir");
+Leer lop
+Mientras Que lop = 0
+Fin

@@ -1,0 +1,79 @@
+Ejercicio231
+//Sistema para administrar viajes, pertenecientes a diferentes conductores
+//Programa debe evaluar las operaciones de transporte y cálculo de promedios parciales
+//Solicitar la cantidad de conductores que se van a procesar y registrar grupos de 30
+//Algoritmo debe validar que los datos ingresados se encuentren entre 1 y 500
+//Informe del total procesado, registros válidos, registros rechazados, promedio, mayor //valor, menor valor y clasificación final
+Inicio
+//Definir variables
+Definir conductores, validos, rechazados, lop como entero
+Definir distancia, suma, sumaC, promedio, mayor, menor como real
+//Entrada
+Leer conductores
+//Proceso
+Hacer
+rechazados = 0;
+validos = 0;
+suma = 0;
+mayor = 1;
+menor = 500;
+Mientras conductores < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer conductores
+FinMientras
+Para i = 1; i <= conductores; i++
+sumaC = 0;
+Para n = 1; n <= 30; n++
+Presentar ("Conductor ", i, ", registro ", n, " (km):");
+Leer distancia
+Mientras distancia < 1 OR distancia > 500
+rechazados++;
+Presentar ("El dato debe estar entre 1 y 500");
+Leer distancia
+FinMientras
+validos++;
+suma += distancia;
+sumaC += distancia;
+Si distancia > mayor
+mayor = distancia;
+FinSi
+Si distancia < menor
+menor = distancia;
+FinSi
+Si distancia <= 50
+Presentar ("Viaje corto");
+Sino
+Si distancia <= 200
+Presentar ("Viaje medio");
+Sino
+Presentar ("Viaje largo");
+Si distancia > 450
+Presentar ("Viaje demasiado largo");
+FinSi
+FinSi
+FinSi
+FinPara
+Presentar ("Conductor ", i, " - promedio parcial: ", sumaC / 30, " km");
+FinPara
+promedio = suma / validos;
+//Salida
+Si promedio <= 50
+Presentar ("Clasificacion final: Corto");
+Sino
+Si promedio <= 200
+Presentar ("Clasificacion final: Medio");
+Sino
+Presentar ("Clasificacion final: Largo");
+FinSi
+FinSi
+Presentar "Total procesado: ", validos + rechazados;
+Presentar "Validos: ", validos;
+Presentar "Rechazados: ", rechazados;
+Presentar "Promedio: ", promedio;
+Presentar "Mayor: ", mayor, " km";
+Presentar "Menor: ", menor, " km";
+// Repetir
+Presentar ("Ingrese 0 para continuar o otro numero para salir");
+Leer lop
+Mientras Que lop = 0
+Fin
