@@ -1,0 +1,91 @@
+Ejercicio226java
+//Programa debe evaluar el rendimiento académico y cálculo de promedios parciales
+//Sistema deberá solicitar la cantidad de estudiantes 
+//Registrar grupos de 30 registros
+//Para cada registro capturar un valor correspondiente a promedio, expresado en puntos.
+//Validar que los datos ingresados se encuentren entre 0 y 100
+//Registro sea inválido, deberá mostrar un mensaje y solicitar nuevamente la información
+//Presente un informe total procesado, cantidad de registros válidos, cantidad de registros 
+//rechazados, promedio, mayor valor, menor valor y clasificación final
+Inicio
+//Definir variables
+Definir estudiantes, validos, rechazados, lop como entero
+Definir nota, suma, sumaE, prom, mayor, menor como real
+//Entrada
+Leer estudiantes
+//Proceso
+Hacer
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 0;
+menor = 100;
+Mientras estudiantes < 1
+Presentar ("Debe ser mayor a 0");
+Leer estudiantes
+FinMientras
+Para i = 1; i <= estudiantes; i++
+sumaE = 0;
+Para n = 1; n <= 30; n++
+Presentar ("Estudiante ", i, ", registro ", n, " (puntos):");
+Leer nota
+Mientras nota < 0 OR nota > 100
+rechazados++;
+Presentar ("El dato debe estar entre 0 y 100");
+Leer nota
+FinMientras
+validos++;
+suma += nota;
+sumaE += nota;
+Si nota > mayor
+mayor = nota;
+FinSi
+Si nota < menor
+menor = nota;
+FinSi
+Si nota < 60
+Presentar ("Reprobado");
+Sino
+Si nota < 75
+Presentar ("Aprobado");
+Sino
+Si nota < 90
+Presentar ("Notable");
+Sino
+Presentar ("Sobresaliente");
+Si nota = 100
+Presentar ("Calificacion perfecta");
+FinSi
+FinSi
+FinSi
+FinSi
+FinPara
+Presentar ("Estudiante ", i, " - promedio parcial: ", sumaE / 30, " puntos");
+FinPara
+prom = suma / validos;
+//Salida
+Si prom < 60
+Presentar ("Clase: Reprobado");
+Sino
+Si prom < 75
+Presentar ("Clase: Aprobado");
+Sino
+Si prom < 90
+Presentar ("Clase: Notable");
+Sino
+Presentar ("Clase: Sobresaliente");
+FinSi
+FinSi
+FinSi
+//Salida
+Presentar "Total procesado: ", validos + rechazados;
+Presentar "Validos: ", validos;
+Presentar "Rechazados: ", rechazados;
+Presentar "Promedio: ", prom, " puntos";
+Presentar "Mayor: ", mayor, " puntos";
+Presentar "Menor: ", menor, " puntos";
+// Repetir
+Presentar ("Ingrese 0 para continuar o otro numero para salir");
+Leer lop
+Mientras Que lop = 0
+Fin

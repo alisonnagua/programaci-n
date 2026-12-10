@@ -1,0 +1,49 @@
+APE8
+Inicio
+//Funcion
+función String num = "";
+Para int j = 0; j < coordenada.length(); j++
+Si (Character.Is Digital(coordenada.charAt(j)) OR coordenada.charAt(j) == '.' or coordenada.charAt(j) == '-')
+num = num + coordenada.charAt(j);
+return Float.parseFloat(num);
+//Finfuncion
+Inicio
+//Declarar variables
+Coordenadas1 cp = new Coordenadas1();
+Double PI = 3.14159265359;
+//Entrada
+Mientras (true) {
+Presentar("Ingrese (x, y) si desea cancelar escriba salir: ");
+String coordenada = sc.nextLine();
+Si (coordenada.equals("0"))
+Saltar; 
+//Proceso
+Si (coordenada.equals("salir"))
+Saltar;
+FinSi
+float x = 0.0f;
+float y = 0.0f;
+String aux = "";
+Para (int i = 0; i < coordenada.length(); i++)
+x = cp.trasformarTextoNumero(aux);
+aux = "";
+Sino
+aux = aux + coordenada.charAt(i)
+FinPara 
+y = cp.trasformarTextoNumero(aux);
+double angulo = Math.atan2(y, x) * (180.0 / PI);
+//Tamaño
+double tam = Math.sqrt((x * x) + (y * y));
+// Rumbo
+double rumbo = Math.atan2(x < 0 ? -x : x, y < 0 ? -y : y) * (180.0 / PI);
+String ns = (y >= 0) ? "Norte" : "Sur";
+String eo = (x >= 0) ? "Este" : "Oeste";
+// Angulo polar
+double polar = Math.atan2(y, x) * (180.0 / PI);
+Si (polar < 0)
+polar += 360;
+Presentar ("Cordenadas: (" + x + ", " + y + ")");
+Presentar ("Tamaño: %.2f%n", tam);
+Presentar ("Rumbo: %s-%.2f-%s%n", ns, rumbo, eo);
+Presentar ("Angulo polar: %.2f%n", polar);
+FIN

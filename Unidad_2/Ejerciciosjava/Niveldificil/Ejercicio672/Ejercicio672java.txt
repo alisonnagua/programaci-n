@@ -1,0 +1,184 @@
+//Sistema integral para administrar registros de asistencia de diferentes trabajadores
+//Calcular asistencia laboral, con un módulo de control de operaciones consecutivas
+//Programa debe administrar múltiples grupos organizados en grupos de 30 registros 
+//Cada grupo con registros individuales, almacenar información de horas trabajadas
+//Valores permitidos estarán comprendidos entre 0 y 240. Validar los datos de entrada
+//Informe con totales, promedios, máximos, mínimos, porcentajes, clasificaciones, registros //rechazados y comparación de resultados entre grupos
+Ejercicio672
+Inicio
+//Definir variables
+Definir grupos, validos, rechazados, ausentes, excesos, opcion como entero
+Definir bajos, normales, altos, mejorGrupo, peorGrupo como entero
+Definir validosG, rechazadosG como entero
+Definir horas, suma, sumaG, mayor, menor, promG, promedio como real
+Definir mayorG, menorG, mejorProm, peorProm como real
+Definir hayDatos como boleano
+hayDatos = falso;
+Definir uValidos = 0, uRechazados = 0, uAusentes = 0, uBajos = 0, uNormales = 0, uAltos = 0, uExcesos = 0 como entero
+Definir uMejorGrupo = 0, uPeorGrupo = 0 como entero
+Definir uPromedio = 0, uMayor = 0, uMenor = 0, uMejorProm = 0, uPeorProm = 0 como real
+Hacer
+Presentar ("-- MENU --");
+Presentar ("1. Procesar nuevos datos");
+Presentar ("2. Consultar ultimo informe");
+Presentar ("3. Salir");
+Leer opcion
+Si opcion = 1
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 0;
+menor = 240;
+ausentes = 0;
+excesos = 0;
+bajos = 0;
+normales = 0;
+altos = 0;
+mejorGrupo = 0;
+peorGrupo = 0;
+mejorProm = -1;
+peorProm = 241;
+//Entrada
+Presentar ("Ingrese la cantidad de grupos (trabajadores):");
+Leer grupos
+Mientras grupos < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer grupos
+FinMientras
+Para i = 1; i <= grupos; i++
+sumaG = 0;
+validosG = 0;
+rechazadosG = 0;
+mayorG = 0;
+menorG = 240;
+Para n = 1; n <= 30; n++
+Presentar ("Grupo " + i + ", registro " + n + " (horas):");
+Leer horas
+Mientras horas < 0 OR horas > 240
+rechazados++;
+rechazadosG++;
+Presentar ("El dato debe estar entre 0 y 240");
+Leer horas
+FinMientras
+validos++;
+validosG++;
+suma += horas;
+sumaG += horas;
+Si horas > mayor
+mayor = horas;
+FinSi
+Si horas < menor
+menor = horas;
+FinSi
+Si horas > mayorG
+mayorG = horas;
+FinSi
+Si horas < menorG
+menorG = horas;
+FinSi
+Si horas = 0
+Presentar ("Ausente");
+ausentes++;
+Sino
+Si horas < 80
+Presentar ("Asistencia baja");
+bajos++;
+Sino
+Si horas <= 160
+Presentar ("Asistencia normal");
+normales++;
+Sino
+Presentar ("Asistencia alta");
+altos++;
+Si horas > 200
+Presentar ("Asistencia en exceso");
+excesos++;
+FinSi
+FinSi
+FinSi
+FinSi
+FinPara
+Si validosG > 0
+promG = sumaG / validosG;
+Sino
+promG = 0;
+FinSi
+Presentar ("--- Informe parcial grupo " + i + " ---");
+Presentar ("Validos: " + validosG);
+Presentar ("Rechazados: " + rechazadosG);
+Presentar ("Promedio: " + promG + " horas");
+Presentar ("Mayor: " + mayorG + " horas");
+Presentar ("Menor: " + menorG + " horas");
+Si promG > mejorProm
+mejorProm = promG;
+mejorGrupo = i;
+FinSi
+Si promG < peorProm
+peorProm = promG;
+peorGrupo = i;
+FinSi
+FinPara
+Si validos > 0
+promedio = suma / validos;
+Sino
+promedio = 0;
+FinSi
+Presentar ("-- Informe General --");
+Presentar ("Total procesado: " + (validos + rechazados));
+Presentar ("Validos: " + validos);
+Presentar ("Rechazados: " + rechazados);
+Presentar ("Promedio: " + promedio + " horas");
+Presentar ("Mayor: " + mayor + " horas");
+Presentar ("Menor: " + menor + " horas");
+Si validos > 0
+Presentar ("Ausentes: " + ausentes + " (" + (ausentes * 100f / validos) + "%)");
+Presentar ("Asistencia baja: " + bajos + " (" + (bajos * 100f / validos) + "%)");
+Presentar ("Asistencia normal: " + normales + " (" + (normales * 100f / validos) + "%)");
+Presentar ("Asistencia alta: " + altos + " (" + (altos * 100f / validos) + "%)");
+Presentar ("Registros con exceso de horas: " + excesos);
+FinSi
+Presentar ("Mejor grupo: " + mejorGrupo + " (promedio " + mejorProm + ")");
+Presentar ("Peor grupo: " + peorGrupo + " (promedio " + peorProm + ")");
+Si promedio < 80
+Presentar ("Clasificacion final: Baja");
+Sino
+Si promedio <= 160
+Presentar ("Clasificacion final: Normal");
+Sino
+Presentar ("Clasificacion final: Alta");
+FinSi
+FinSi
+hayDatos = verdadero;
+Sino
+Si opcion = 2
+Si hayDatos = verdadero
+Presentar ("-- Informe General (ultimo) --");
+Presentar ("Total procesado: " + (gValidos + gRechazados));
+Presentar ("Validos: " + gValidos);
+Presentar ("Rechazados: " + gRechazados);
+Presentar ("Promedio: " + gPromedio + " horas");
+Presentar ("Mayor: " + gMayor + " horas");
+Presentar ("Menor: " + gMenor + " horas");
+Si gValidos > 0 
+Presentar ("Ausentes: " + gAusentes + " (" + (gAusentes * 100f / gValidos) + "%)");
+Presentar ("Asistencia baja: " + gBajos + " (" + (gBajos * 100f / gValidos) + "%)");
+Presentar ("Asistencia normal:" + gNormales + " (" + (gNormales * 100f / gValidos) + "%)");
+Presentar ("Asistencia alta: " + gAltos + " (" + (gAltos * 100f / gValidos) + "%)");
+Presentar ("Registros con exceso de horas: " + gExcesos);
+Presentar ("Mejor grupo: " + gMejorGrupo + " (promedio " + gMejorProm + ")");
+Presentar ("Peor grupo: " + gPeorGrupo + " (promedio " + gPeorProm + ")");
+Si (gPromedio < 80)
+Presentar ("Clasificacion final: Baja");
+Sino gPromedio <= 160
+Presentar ("Clasificacion final: Normal");
+Sino
+Presentar ("Clasificacion final: Alta");
+Presentar ("Aun no hay datos procesados");
+Si opción != 3
+Presentar ("Opcion invalida");
+FinSi
+FinSi
+FinSi
+Mientras Que opcion != 3
+Presentar ("Programa finalizado");
+Fin

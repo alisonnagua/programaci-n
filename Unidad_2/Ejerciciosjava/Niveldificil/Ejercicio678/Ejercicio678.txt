@@ -1,0 +1,184 @@
+//Sistema integral para administrar existencias de diferentes productos
+//Controlar las cantidades disponibles, con un módulo de cálculo de promedios parciales
+//Programa debe administrar múltiples grupos organizados en grupos de 30 registros
+//Valores permitidos estarán comprendidos entre 0 y 1000
+//Informe general totales, promedios, máximos, mínimos, porcentajes, clasificaciones,
+//registros rechazados y comparación de resultados entre grupos
+Ejercicio678
+Inicio
+//Definir variables
+Definir grupos, stock, validos, rechazados, sobrestock, opcion como entero
+Definir agotados, bajos, medios, altos, mayor, menor, mejorGrupo, peorGrupo como entero
+Definir validosG, rechazadosG, mayorG, menorG como entero
+Definir uValidos, uRechazados, uSobre, uMejor, uPeor como entero
+Definir uAgot, uBajos, uMedios, uAltos, uMayor, uMenor como entero
+Definir suma, sumaG, promG, promedio, mejorProm, peorProm como real
+Definir uProm, uMejorProm, uPeorProm como real
+Definir clasif, uClasif como cadena
+Definir hayDatos como logico
+hayDatos = falso;
+Hacer
+Presentar ("-- Menu --");
+Presentar ("1. Procesar nuevos datos");
+Presentar ("2. Consultar ultimo informe");
+Presentar ("3. Salir");
+Leer opcion
+Si opcion = 1
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 0;
+menor = 1000;
+sobrestock = 0;
+agotados = 0;
+bajos = 0;
+medios = 0;
+altos = 0;
+mejorGrupo = 0;
+peorGrupo = 0;
+mejorProm = -1;
+peorProm = 1001;
+//Entrada
+Presentar ("Ingrese la cantidad de productos:");
+Leer grupos
+Mientras grupos < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer grupos
+FinMientras
+Para i = 1; i <= grupos; i++
+sumaG = 0;
+validosG = 0;
+rechazadosG = 0;
+mayorG = 0;
+menorG = 1000;
+Para n = 1; n <= 30; n++
+Presentar ("Producto ", i, ", registro ", n, " (unidades):");
+Leer stock
+Mientras stock < 0 OR stock > 1000
+rechazados++;
+rechazadosG++;
+Presentar ("El dato debe estar entre 0 y 1000");
+Leer stock
+FinMientras
+validos++;
+validosG++;
+suma += stock;
+sumaG += stock;
+Si stock > mayor
+mayor = stock;
+FinSi
+Si stock < menor
+menor = stock;
+FinSi
+Si stock > mayorG
+mayorG = stock;
+FinSi
+Si stock < menorG
+menorG = stock;
+FinSi
+Si stock = 0
+Presentar ("Agotado");
+agotados++;
+Sino
+Si stock <= 100
+Presentar ("Stock bajo");
+bajos++;
+Sino
+Si stock <= 500
+Presentar ("Stock medio");
+medios++;
+Sino
+Presentar ("Stock alto");
+altos++;
+Si stock > 900
+Presentar ("Sobrestock");
+sobrestock++;
+FinSi
+FinSi
+FinSi
+FinSi
+FinPara
+//Informe parcial
+Si validosG > 0
+promG = sumaG / validosG;
+Sino
+promG = 0;
+FinSi
+Presentar ("--- Informe parcial producto " + i + " ---");
+Presentar ("Validos: " + validosG);
+Presentar ("Rechazados: " + rechazadosG);
+Presentar ("Promedio parcial: " + promG + " unidades");
+Presentar ("Mayor: " + mayorG + " unidades");
+Presentar ("Menor: " + menorG + " unidades");
+Si promG > mejorProm
+mejorProm = promG;
+mejorGrupo = i;
+FinSi
+Si promG < peorProm
+peorProm = promG;
+peorGrupo = i;
+FinSi
+FinPara
+//Calculos generales
+Si validos > 0
+promedio = suma / validos;
+Sino
+promedio = 0;
+FinSi
+Si promedio <= 100
+clasif = "Bajo";
+Sino
+Si promedio <= 500
+clasif = "Medio";
+Sino
+clasif = "Alto";
+FinSi
+FinSi
+//Guardar para la opcion 2
+uValidos = validos;
+uRechazados = rechazados;
+uSobre = sobrestock;
+uMejor = mejorGrupo;
+uPeor = peorGrupo;
+uAgot = agotados;
+uBajos = bajos;
+uMedios = medios;
+uAltos = altos;
+uProm = promedio;
+uMayor = mayor;
+uMenor = menor;
+uMejorProm = mejorProm;
+uPeorProm = peorProm;
+uClasif = clasif;
+hayDatos = verdadero;
+FinSi
+Si opcion = 1 OR (opcion = 2 Y hayDatos = verdadero)
+Presentar ("-- Informe General --");
+Presentar ("Total procesado: " + (uValidos + uRechazados);
+Presentar ("Validos: " + uValidos);
+Presentar ("Rechazados: " + uRechazados);
+Presentar ("Promedio: " + uProm + " unidades");
+Presentar ("Mayor: " + uMayor + " unidades");
+Presentar ("Menor: " + uMenor + " unidades");
+Si uValidos > 0
+Presentar ("Agotados: " + uAgot + " (", uAgot * 100 / uValidos, "%)");
+Presentar ("Stock bajo: " + uBajos + " (", uBajos * 100 / uValidos, "%)");
+Presentar ("Stock medio: " + uMedios + " (", uMedios * 100 / uValidos, "%)");
+Presentar ("Stock alto: " + uAltos + " (", uAltos * 100 / uValidos, "%)");
+Presentar ("Registros con sobrestock: " + uSobre);
+FinSi
+Presentar ("Mejor producto: " + uMejor + " (promedio " + uMejorProm, ")");
+Presentar ("Peor producto: " + uPeor + " (promedio " + uPeorProm, ")");
+Presentar ("Clasificacion final: " + uClasif);
+Sino
+Si opcion = 2
+Presentar ("Aun no hay datos procesados");
+Sino
+Si opcion != 3
+Presentar ("Opcion invalida");
+FinSi
+FinSi
+FinSi
+Mientras Que opcion != 3
+Presentar ("Programa finalizado");
+Fin
