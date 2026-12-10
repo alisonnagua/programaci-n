@@ -1,0 +1,93 @@
+Ejercicio222java
+//Sistema para administrar registros de asistencia 
+//diferentes trabajadores
+//Solicitar la cantidad de trabajadores 
+//Cada registro deberá capturar un valor correspondiente a horas trabajadas
+//Registrar grupos de 30 registros
+//Datos ingresados se encuentren entre 0 y 240 
+//Presente Total procesado, cantidad de registros válidos, 
+//Cantidad de registros rechazados, promedio, mayor valor, menor valor 
+//Clasificación final
+Inicio
+//Definir variables
+Definir trabajadores, validos, rechazados, lop como entero
+Definir cantidad_horas, suma, sumaT, prom, mayor, menor como real
+//Entrada
+Leer trabajadores
+Leer cantidad_horas
+//Proceso
+Hacer
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 0;
+menor = 240;
+Leer trabajadores
+Mientras trabajadores < 1 
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Sino
+Leer trabajadores
+FinMientras
+Para (i = 1; i <= trabajadores; i++)
+sumaT = 0;
+Para (r = 1; r <= 30; r++)
+Presentar ("Trabajador "+ i + ", registro ", r, ":");
+Sino
+Leer cantidad_horas
+Mientras cantidad_horas < 0 OR cantidad_horas > 240
+rechazados++;
+Presentar("El dato debe estar entre 0 y 240");
+Sino
+Leer cantidad_horas
+FinMientras
+validos++;
+suma += cantidad_horas;
+sumaT += cantidad_horas;
+Si cantidad_horas > mayor 
+mayor = cantidad_horas;
+FinSi
+Si cantidad_horas  < menor
+menor = cantidad_horas;
+FinSi
+Si cantidad_horas  = 0
+Presentar ("Ausente");
+Sino
+Si cantidad_horas  < 80
+Presentar ("Asistencia baja");
+Sino
+Si cantidad_horas  <= 160 Entonces
+Presentar ("Asistencia normal");
+Sino
+Presentar ("Asistencia alta");
+Si cantidad_horas > 200
+Presentar ("Exceso de horas");
+FinSi
+FinSi
+FinSi
+FinSi
+FinPara
+Presentar ("Trabajador ", i, " - promedio: ", sumaT / 30, " horas");
+FinPara
+prom = suma / validos;
+Si prom < 80
+Presentar ("Clasificacion final: Baja");
+Sino
+Si prom <= 160 
+Presentar ("Clasificacion final: Normal");
+Sino
+Presentar ("Clasificacion final: Alta");
+FinSi
+FinSi
+//Salida
+Presentar "Total procesado: " + validos + rechazados;
+Presentar "Validos: " + validos;
+Presentar "Rechazados: " + rechazados;
+Presentar "Promedio: " + prom;
+Presentar "Mayor: " + mayor + " horas";
+Presentar "Menor: " + menor + " horas";
+// Repetir
+Escribir "Ingrese 0 para continuar o otro numero para salir"
+Leer lop
+Mientras Que 
+lop = 0
+Fin
