@@ -1,0 +1,189 @@
+//Sistema integral para administrar calificaciones de diferentes estudiantes
+//Evaluar el rendimiento académico con un módulo de cálculo de promedios parciales
+//Administrar múltiples grupos de 30 registros
+//Los valores permitidos entre 0 y 100. Se deben validar todos los datos 
+//Informe general con totales, promedios, máximos, mínimos, porcentajes, clasificaciones, 
+//registros rechazados y comparación de resultados entre grupos
+Ejercicio676
+Inicio
+//Definir variables
+Definir grupos, validos, rechazados, perfectas, opcion como entero
+Definir reprobados, aprobados, notables, sobresalientes, mejorGrupo, peorGrupo como entero
+Definir validosG, rechazadosG como entero
+Definir uValidos, uRechazados, uPerfectas, uMejor, uPeor como entero
+Definir uReprob, uAprob, uNotab, uSobres como entero
+Definir nota, suma, sumaG, mayor, menor, promG, promedio como real
+Definir mayorG, menorG, mejorProm, peorProm como real
+Definir uProm, uMayor, uMenor, uMejorProm, uPeorProm como real
+Definir clasif, uClasif como cadena
+Definir hayDatos como logico
+hayDatos = falso;
+Hacer
+Presentar ("-- Menu --");
+Presentar ("1. Procesar nuevos datos");
+Presentar ("2. Consultar ultimo informe");
+Presentar ("3. Salir");
+Leer opcion
+Si opcion = 1
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 0;
+menor = 100;
+perfectas = 0;
+reprobados = 0;
+aprobados = 0;
+notables = 0;
+sobresalientes = 0;
+mejorGrupo = 0;
+peorGrupo = 0;
+mejorProm = -1;
+peorProm = 101;
+//Entrada
+Presentar ("Ingrese la cantidad de estudiantes:");
+Leer grupos
+Mientras grupos < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer grupos
+FinMientras
+Para i = 1; i <= grupos; i++
+sumaG = 0;
+validosG = 0;
+rechazadosG = 0;
+mayorG = 0;
+menorG = 100;
+Para n = 1; n <= 30; n++
+Presentar ("Estudiante " + i + " + registro " + n + " (puntos):");
+Leer nota
+Mientras nota < 0 OR nota > 100
+rechazados++;
+rechazadosG++;
+Presentar ("El dato debe estar entre 0 y 100");
+Leer nota
+FinMientras
+validos++;
+validosG++;
+suma += nota;
+sumaG += nota;
+Si nota > mayor
+mayor = nota;
+FinSi
+Si nota < menor
+menor = nota;
+FinSi
+Si nota > mayorG
+mayorG = nota;
+FinSi
+Si nota < menorG
+menorG = nota;
+FinSi
+Si nota < 60
+Presentar ("Reprobado");
+reprobados++;
+Sino
+Si nota < 75
+Presentar ("Aprobado");
+aprobados++;
+Sino
+Si nota < 90
+Presentar ("Notable");
+notables++;
+Sino
+Presentar ("Sobresaliente");
+sobresalientes++;
+Si nota = 100
+Presentar ("Calificacion perfecta");
+perfectas++;
+FinSi
+FinSi
+FinSi
+FinSi
+FinPara
+
+Si validosG > 0
+promG = sumaG / validosG;
+Sino
+promG = 0;
+FinSi
+Presentar ("--- Informe parcial estudiante "+ i + " ---");
+Presentar ("Validos: " + validosG);
+Presentar ("Rechazados: " + rechazadosG);
+Presentar ("Promedio parcial: " + promG + " puntos");
+Presentar ("Mayor: " + mayorG + " puntos");
+Presentar ("Menor: " + menorG + " puntos");
+Si promG > mejorProm
+mejorProm = promG;
+mejorGrupo = i;
+FinSi
+Si promG < peorProm
+peorProm = promG;
+peorGrupo = i;
+FinSi
+FinPara
+//Calculos generales
+Si validos > 0
+promedio = suma / validos;
+Sino
+promedio = 0;
+FinSi
+Si promedio < 60
+clasif = "Reprobado";
+Sino
+Si promedio < 75
+clasif = "Aprobado";
+Sino
+Si promedio < 90
+clasif = "Notable";
+Sino
+clasif = "Sobresaliente";
+FinSi
+FinSi
+FinSi
+//Guardar para la opcion 2
+uValidos = validos;
+uRechazados = rechazados;
+uPerfectas = perfectas;
+uMejor = mejorGrupo;
+uPeor = peorGrupo;
+uReprob = reprobados;
+uAprob = aprobados;
+uNotab = notables;
+uSobres = sobresalientes;
+uProm = promedio;
+uMayor = mayor;
+uMenor = menor;
+uMejorProm = mejorProm;
+uPeorProm = peorProm;
+uClasif = clasif;
+hayDatos = verdadero;
+FinSi
+Si opcion = 1 OR (opcion = 2 Y hayDatos = verdadero)
+Presentar ("-- Informe General --");
+Presentar ("Total procesado: " + (uValidos + uRechazados);
+Presentar ("Validos: " + uValidos);
+Presentar ("Rechazados: " + uRechazados);
+Presentar ("Promedio: " + uProm + " puntos");
+Presentar ("Mayor: " + uMayor + " puntos");
+Presentar ("Menor: " + uMenor + " puntos");
+Si uValidos > 0
+Presentar ("Reprobados: " + uReprob, " (" + uReprob * 100 / uValidos + "%)");
+Presentar ("Aprobados: " + uAprob, " (" + uAprob * 100 / uValidos + "%)");
+Presentar ("Notables: " + uNotab, " (" + uNotab * 100 / uValidos + "%)");
+Presentar ("Sobresalientes: " + uSobres, " (" + uSobres * 100 / uValidos + "%)");
+Presentar ("Calificaciones perfectas: " + uPerfectas);
+FinSi
+Presentar ("Mejor estudiante: " + uMejor + " (promedio " + uMejorProm + ")");
+Presentar ("Peor estudiante: " + uPeor + " (promedio " + uPeorProm + ")");
+Presentar ("Clasificacion final: " + uClasif);
+Sino
+Si opcion = 2
+Presentar ("Aun no hay datos procesados");
+Sino
+Si opcion != 3
+Presentar ("Opcion invalida");
+FinSi
+FinSi
+FinSi
+Mientras Que opcion != 3
+Presentar ("Programa finalizado");
+Fin

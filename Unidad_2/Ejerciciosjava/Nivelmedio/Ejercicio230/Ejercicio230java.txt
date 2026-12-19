@@ -1,0 +1,81 @@
+Ejercicio230
+//sistema para administrar unidades fabricadas, pertenecientes a diferentes operarios
+//programa debe supervisar la producción y cálculo de promedios parciales
+//sistema deberá solicitar la cantidad de operarios y grupos de 30 registros
+//El algoritmo debe validar que los datos ingresados se encuentren entre 10 y 2000
+//Registro inválido, deberá mostrar un mensaje y solicitar nuevamente la información.
+//Informe que incluya el total procesado, registros válidos, registros rechazados, promedio, mayor valor, menor valor y clasificación final
+Inicio
+//Definir variables
+Definir operarios, produccion, validos, rechazados, mayor, menor, lop como entero
+Definir suma, sumaO, promedio como real
+//Entrada
+Presentar ("Ingrese la cantidad de operarios:");
+Leer operarios
+//Proceso
+Hacer
+rechazados = 0;
+validos = 0;
+suma = 0;
+mayor = 10;
+menor = 2000;
+Mientras operarios < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer operarios
+FinMientras
+Para i = 1; i <= operarios; i++
+sumaO = 0;
+Para n = 1; n <= 30; n++
+Presentar ("Operario ", i, ", registro ");
+Leer produccion
+Mientras produccion < 10 OR produccion > 2000
+rechazados++;
+Presentar ("El dato debe estar entre 10 y 2000");
+Leer produccion
+FinMientras
+validos++;
+suma += produccion;
+sumaO += produccion;
+Si produccion > mayor
+mayor = produccion;
+FinSi
+Si produccion < menor
+menor = produccion;
+FinSi
+Si produccion < 500
+Presentar ("Produccion baja");
+Sino
+Si produccion < 1000
+Presentar ("Produccion media");
+Sino
+Presentar ("Produccion alta");
+Si produccion > 1800
+Presentar ("Produccion muy alta");
+FinSi
+FinSi
+FinSi
+FinPara
+Presentar ("Operario ", i, " - promedio parcial: ", sumaO / 30, " unidades");
+FinPara
+promedio = suma / validos;
+//Salida
+Si promedio < 200
+Presentar ("Clasificacion final: Bajo");
+Sino
+Si promedio < 1000
+Presentar ("Clasificacion final: Medio");
+Sino
+Presentar ("Clasificacion final: Alto");
+FinSi
+FinSi
+Presentar "Total procesado: ", validos + rechazados;
+Presentar "Validos: ", validos;
+Presentar "Rechazados: ", rechazados;
+Presentar "Promedio: ", promedio, " unidades";
+Presentar "Mayor: ", mayor, " unidades";
+Presentar "Menor: ", menor, " unidades";
+// Repetir
+Presentar ("Ingrese 0 para continuar o otro numero para salir");
+Leer lop
+Mientras Que lop = 0
+Fin

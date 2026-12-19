@@ -1,0 +1,176 @@
+//Sistema integral para administrar viajes de diferentes conductores
+//Evaluar las operaciones de transporte, con un módulo de cálculo de promedios parciales
+//Programa debe administrar múltiples grupos organizados en grupos de 30 registros
+//Valores permitidos estarán comprendidos entre 1 y 500
+//Informe general con totales, promedios, máximos, mínimos, porcentajes, clasificaciones, 
+//registros rechazados y comparación de resultados entre grupos
+Ejercicio681
+Inicio
+//Definir variables
+Definir grupos, validos, rechazados, descansos, opcion como entero
+Definir cortos, medios, largos, mejorGrupo, peorGrupo como entero
+Definir validosG, rechazadosG como entero
+Definir uValidos, uRechazados, uDescansos, uMejor, uPeor como entero
+Definir uCortos, uMedios, uLargos como entero
+Definir distancia, suma, sumaG, mayor, menor, promG, promedio como real
+Definir mayorG, menorG, mejorProm, peorProm como real
+Definir uProm, uMayor, uMenor, uMejorProm, uPeorProm como real
+Definir clasif, uClasif como cadena
+Definir hayDatos como logico
+hayDatos = falso;
+Hacer
+Presentar ("-- Menu --");
+Presentar ("1. Procesar nuevos datos");
+Presentar ("2. Consultar ultimo informe");
+Presentar ("3. Salir");
+Leer opcion
+Si opcion = 1
+
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 1;
+menor = 500;
+descansos = 0;
+cortos = 0;
+medios = 0;
+largos = 0;
+mejorGrupo = 0;
+peorGrupo = 0;
+mejorProm = -1;
+peorProm = 501;
+//Entrada
+Presentar ("Ingrese la cantidad de conductores:");
+Leer grupos
+Mientras grupos < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer grupos
+FinMientras
+Para i = 1; i <= grupos; i++
+sumaG = 0;
+validosG = 0;
+rechazadosG = 0;
+mayorG = 1;
+menorG = 500;
+Para n = 1; n <= 30; n++
+Presentar ("Conductor " + i + ", registro " + n + " (km):");
+Leer distancia
+Mientras distancia < 1 OR distancia > 500
+rechazados++;
+rechazadosG++;
+Presentar ("El dato debe estar entre 1 y 500");
+Leer distancia
+FinMientras
+validos++;
+validosG++;
+suma += distancia;
+sumaG += distancia;
+Si distancia > mayor
+mayor = distancia;
+FinSi
+Si distancia < menor
+menor = distancia;
+FinSi
+Si distancia > mayorG
+mayorG = distancia;
+FinSi
+Si distancia < menorG
+menorG = distancia;
+FinSi
+Si distancia <= 50
+Presentar ("Viaje corto");
+cortos++;
+Sino
+Si distancia <= 200
+Presentar ("Viaje medio");
+medios++;
+Sino
+Presentar ("Viaje largo");
+largos++;
+Si distancia > 450
+Presentar ("Requiere descanso");
+descansos++;
+FinSi
+FinSi
+FinSi
+FinPara
+
+Si validosG > 0
+promG = sumaG / validosG;
+Sino
+promG = 0;
+FinSi
+Presentar ("--- Informe parcial conductor " + i + " ---");
+Presentar ("Validos: " + validosG);
+Presentar ("Rechazados: " + rechazadosG);
+Presentar ("Promedio parcial: " + promG + " km");
+Presentar ("Mayor: " + mayorG + " km");
+Presentar ("Menor: " + menorG + " km");
+Si promG > mejorProm
+mejorProm = promG;
+mejorGrupo = i;
+FinSi
+Si promG < peorProm
+peorProm = promG;
+peorGrupo = i;
+FinSi
+FinPara
+Si validos > 0
+promedio = suma / validos;
+Sino
+promedio = 0;
+FinSi
+Si promedio <= 50
+clasif = "Corto";
+Sino
+Si promedio <= 200
+clasif = "Medio";
+Sino
+clasif = "Largo";
+FinSi
+FinSi
+uValidos = validos;
+uRechazados = rechazados;
+uDescansos = descansos;
+uMejor = mejorGrupo;
+uPeor = peorGrupo;
+uCortos = cortos;
+uMedios = medios;
+uLargos = largos;
+uProm = promedio;
+uMayor = mayor;
+uMenor = menor;
+uMejorProm = mejorProm;
+uPeorProm = peorProm;
+uClasif = clasif;
+hayDatos = verdadero;
+FinSi
+Si opcion = 1 OR (opcion = 2 Y hayDatos = verdadero)
+Presentar ("-- Informe General --");
+Presentar ("Total procesado: " + (uValidos + uRechazados);
+Presentar ("Validos: " + uValidos);
+Presentar ("Rechazados: " + uRechazados);
+Presentar ("Promedio: " + uProm + " km");
+Presentar ("Mayor: " + uMayor + " km");
+Presentar ("Menor: " + uMenor + " km");
+Si uValidos > 0
+Presentar ("Viajes cortos: " + uCortos + " (" + uCortos * 100 / uValidos + "%)");
+Presentar ("Viajes medios: " + uMedios + " (" + uMedios * 100 / uValidos + "%)");
+Presentar ("Viajes largos: " + uLargos + " (" + uLargos * 100 / uValidos + "%)");
+Presentar ("Viajes que requieren descanso: " + uDescansos);
+FinSi
+Presentar ("Mejor conductor: ", uMejor, " (promedio ", uMejorProm, ")");
+Presentar ("Peor conductor: ", uPeor, " (promedio ", uPeorProm, ")");
+Presentar ("Clasificacion final: ", uClasif);
+Sino
+Si opcion = 2
+Presentar ("Aun no hay datos procesados");
+Sino
+Si opcion != 3
+Presentar ("Opcion invalida");
+FinSi
+FinSi
+FinSi
+Mientras Que opcion != 3
+Presentar ("Programa finalizado");
+Fin
