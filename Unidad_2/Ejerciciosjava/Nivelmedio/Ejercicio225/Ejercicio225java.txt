@@ -1,0 +1,84 @@
+Ejercicio225java
+//Sistema para administrar entregas, pertenecientes a diferentes repartidores
+//Solicitar la cantidad de repartidores y registrar grupos de 30 registros
+//Cada registro deberá capturar un valor correspondiente a entregas realizadas
+//Datos ingresados se encuentren entre 0 y 500
+//Registro sea inválido mostrar un mensaje y solicitar nuevamente la información
+//Total procesado, cantidad de registros válidos, cantidad de registros rechazados, //promedio, mayor valor, menor valor y clasificación final
+Inicio
+//Definir variables
+Definir repartidores, paquetes, validos, rechazados, mayor, menor, lop como entero
+Definir suma, sumaR, prom como real
+//Entrada
+Leer repartidores
+//Proceso
+Hacer
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 0;
+menor = 500;
+Mientras repartidores < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer repartidores
+FinMientras
+Para i = 1; i <= repartidores; i++
+sumaR = 0;
+Para (r = 1; r <= 30; r++)
+Presentar ("Repartidor ", i, ", registro ", n, "(paquetes: ");
+Leer paquetes
+Mientras paquetes < 0 OR paquetes > 500
+rechazados++;
+Presentar ("El dato debe estar entre 0 y 500");
+Leer paquetes
+FinMientras
+validos++;
+suma += paquetes;
+sumaR += paquetes;
+Si paquetes > mayor
+mayor = paquetes;
+FinSi
+Si paquetes < menor
+menor = paquetes;
+FinSi
+Si paquetes = 0
+Presentar ("No hay entregas");
+Sino
+Si paquetes <= 100
+Presentar ("Cumplimiento bajo");
+Sino
+Si paquetes <= 300
+Presentar ("Cumplimiento medio");
+Sino
+Presentar ("Cumplimiento alto");
+Si paquetes > 450
+Presentar ("Cumplimiento muy alto");
+FinSi
+FinSi
+FinSi
+FinSi
+FinPara
+Presentar ("Repartidor ", i, " - promedio: ", sumaR / 30, " paquetes");
+FinPara
+prom = suma / validos;
+Si prom <= 100
+Presentar ("Clasificacion final: Bajo");
+Sino
+Si prom <= 300
+Presentar ("Clasificacion final: Medio");
+Sino
+Presentar ("Clasificacion final: Alto");
+FinSi
+FinSi
+//Salida
+Presentar "Total procesado: ", validos + rechazados;
+Presentar "Validos: ", validos;
+Presentar "Rechazados: ", rechazados;
+Presentar "Promedio: ", prom, " paquetes";
+Presentar "Mayor: ", mayor, " paquetes";
+Presentar "Menor: ", menor, " paquetes";
+// Repetir
+Presentar ("Ingrese 0 para continuar o otro numero para salir");
+Leer lop
+Mientras Que lop = 0
+Fin

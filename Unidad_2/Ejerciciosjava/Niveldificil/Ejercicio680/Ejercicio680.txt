@@ -1,0 +1,177 @@
+//Sistema integral para administrar unidades fabricadas de diferentes operarios
+//Propósito es supervisar la producción con un módulo de cálculo de promedios parciales
+//Programa debe administrar múltiples grupos organizados en grupos de 30 registros
+//Los valores permitidos estarán comprendidos entre 10 y 2000
+//Informe general con totales, promedios, máximos, mínimos, porcentajes, clasificaciones, 
+//registros rechazados y comparación de resultados entre grupos
+Ejercicio680
+Inicio
+//Definir variables
+Definir grupos, produccion, validos, rechazados, metas, opcion como entero
+Definir bajas, medias, altas, mayor, menor, mejorGrupo, peorGrupo como entero
+Definir validosG, rechazadosG, mayorG, menorG como entero
+Definir uValidos, uRechazados, uMetas, uMejor, uPeor como entero
+Definir uBajas, uMedias, uAltas, uMayor, uMenor como entero
+Definir suma, sumaG, promG, promedio, mejorProm, peorProm como real
+Definir uProm, uMejorProm, uPeorProm como real
+Definir clasif, uClasif como cadena
+Definir hayDatos como logico
+hayDatos = falso;
+Hacer
+Presentar ("-- Menu --");
+Presentar ("1. Procesar nuevos datos");
+Presentar ("2. Consultar ultimo informe");
+Presentar ("3. Salir");
+Leer opcion
+Si opcion = 1
+//Reiniciar acumuladores
+validos = 0;
+rechazados = 0;
+suma = 0;
+mayor = 10;
+menor = 2000;
+metas = 0;
+bajas = 0;
+medias = 0;
+altas = 0;
+mejorGrupo = 0;
+peorGrupo = 0;
+mejorProm = -1;
+peorProm = 2001;
+//Entrada
+Presentar ("Ingrese la cantidad de operarios:");
+Leer grupos
+Mientras grupos < 1
+Presentar ("Debe ser mayor a 0, ingrese de nuevo:");
+Leer grupos
+FinMientras
+Para i = 1; i <= grupos; i++
+sumaG = 0;
+validosG = 0;
+rechazadosG = 0;
+mayorG = 10;
+menorG = 2000;
+Para n = 1; n <= 30; n++
+Presentar ("Operario " + i + ", registro " + n + " (unidades):");
+Leer produccion
+Mientras produccion < 10 OR produccion > 2000
+rechazados++;
+rechazadosG++;
+Presentar ("El dato debe estar entre 10 y 2000");
+Leer produccion
+FinMientras
+validos++;
+validosG++;
+suma += produccion;
+sumaG += produccion;
+Si produccion > mayor
+mayor = produccion;
+FinSi
+Si produccion < menor
+menor = produccion;
+FinSi
+Si produccion > mayorG
+mayorG = produccion;
+FinSi
+Si produccion < menorG
+menorG = produccion;
+FinSi
+Si produccion < 200
+Presentar ("Produccion baja");
+bajas++;
+Sino
+Si produccion < 1000
+Presentar ("Produccion media");
+medias++;
+Sino
+Presentar ("Produccion alta");
+altas++;
+Si produccion > 1800
+Presentar ("Meta superada");
+metas++;
+FinSi
+FinSi
+FinSi
+FinPara
+
+Si validosG > 0
+promG = sumaG / validosG;
+Sino
+promG = 0;
+FinSi
+Presentar ("--- Informe parcial operario " + i + " ---");
+Presentar ("Validos: " + validosG);
+Presentar ("Rechazados: " + rechazadosG);
+Presentar ("Promedio parcial: " + promG + " unidades");
+Presentar ("Mayor: " + mayorG + " unidades");
+Presentar ("Menor: " + menorG + " unidades");
+Si promG > mejorProm
+mejorProm = promG;
+mejorGrupo = i;
+FinSi
+Si promG < peorProm
+peorProm = promG;
+peorGrupo = i;
+FinSi
+FinPara
+
+Si validos > 0
+promedio = suma / validos;
+Sino
+promedio = 0;
+FinSi
+Si promedio < 200
+clasif = "Bajo";
+Sino
+Si promedio < 1000
+clasif = "Medio";
+Sino
+clasif = "Alto";
+FinSi
+FinSi
+
+uValidos = validos;
+uRechazados = rechazados;
+uMetas = metas;
+uMejor = mejorGrupo;
+uPeor = peorGrupo;
+uBajas = bajas;
+uMedias = medias;
+uAltas = altas;
+uProm = promedio;
+uMayor = mayor;
+uMenor = menor;
+uMejorProm = mejorProm;
+uPeorProm = peorProm;
+uClasif = clasif;
+hayDatos = verdadero;
+FinSi
+Si opcion = 1 OR (opcion = 2 Y hayDatos = verdadero)
+Presentar ("-- Informe General --");
+Presentar ("Total procesado: " + (uValidos + uRechazados);
+Presentar ("Validos: " + uValidos);
+Presentar ("Rechazados: " + uRechazados);
+Presentar ("Promedio: " + uProm + " unidades");
+Presentar ("Mayor: " + uMayor + " unidades");
+Presentar ("Menor: " + uMenor + " unidades");
+Si uValidos > 0
+Presentar ("Produccion baja: " + uBajas + " (", uBajas * 100 / uValidos + "%)");
+Presentar ("Produccion media: " + uMedias + " (", uMedias * 100 / uValidos + "%)");
+Presentar ("Produccion alta: " + uAltas + " (", uAltas * 100 / uValidos + "%)");
+Presentar ("Metas superadas: " + uMetas);
+FinSi
+Presentar ("Mejor operario: " + uMejor + " (promedio " + uMejorProm + ")");
+Presentar ("Peor operario: " + uPeor + " (promedio " + uPeorProm + ")");
+Presentar ("Clasificacion final: " + uClasif);
+Sino
+Si opcion = 2
+Presentar ("Aun no hay datos procesados");
+Sino
+Si opcion != 3
+Presentar ("Opcion invalida");
+FinSi
+FinSi
+FinSi
+Mientras Que opcion != 3
+Presentar ("Programa finalizado");
+Fin
